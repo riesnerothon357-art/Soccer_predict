@@ -1,0 +1,173 @@
+### **最佳技术栈选择：Next.js + Tailwind CSS + Vercel（零成本，24小时内上线）**
+
+这是目前独立开发者做“快速验证、零成本、高并发”Web 应用的首选组合。能让你在今天写完代码，明天上线，**只花一个域名钱**。
+
+---
+
+### **为什么这套组合最适合你？**
+
+| 你的需求 | 这套技术栈如何解决 |
+|---------|-------------------|
+| **今天买域名，明天上线** | Vercel 连接 GitHub，git push 自动部署，无需管服务器 |
+| **零额外成本** | 所有工具免费（Vercel 免费版每月 100GB 带宽，足够支撑 10 万 UV） |
+| **海报生成不花服务器钱** | html2canvas 在用户浏览器生成图片，纯前端完成 |
+| **全球访问快** | Vercel 全球 CDN，北美用户延迟 <50ms |
+| **SEO 流量** | Next.js 静态生成（SSG），Google 自动收录比赛页面 |
+| **手机端友好** | Tailwind CSS 响应式设计，一行代码适配所有屏幕 |
+
+---
+
+### **完整技术栈清单（总花费：仅域名 ~$6）**
+
+| 环节 | 技术选择 | 版本 | 作用 | 免费替代方案（不推荐） |
+|------|----------|------|------|-----------------|
+| **前端框架** | Next.js | 15（App Router） | 全栈框架，SSR/SSG 一键切换 | Vue（SEO 不如 Next.js） |
+| **样式** | Tailwind CSS | v4 | 原子化 CSS，开发快 3 倍 | 纯 CSS（太慢） |
+| **UI 组件** | shadcn/ui | 最新 | 复制粘贴即用，无 npm 依赖 | Material UI（太重） |
+| **海报生成** | html2canvas | 1.4+ | 纯前端截图，高清 | @vercel/og（需要服务端，复杂） |
+| **滑块/动画** | Framer Motion | 最新 | 拖拽动画丝滑 | 原生 CSS（功能弱） |
+| **图标** | Lucide React | 最新 | 轻量美观，Tree-shaking | Font Awesome（体积大） |
+| **数据存储** | 硬编码 + localStorage | — | 无数据库，零成本 | Firebase（增加复杂度） |
+| **部署** | Vercel | 免费版 | 自动部署，全球 CDN，免费 HTTPS | 自建服务器（花钱+折腾） |
+| **统计** | Vercel Analytics | 免费 | 匿名统计，符合 GDPR | Google Analytics（需 Cookie 弹窗） |
+
+---
+
+### **具体依赖（复制粘贴即可）**
+
+```json
+{
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^4.0.0",
+    "html2canvas": "^1.4.1",
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.400.0",
+    "react-slider": "^2.0.0",
+    "date-fns": "^3.0.0"
+  }
+}
+```
+
+---
+
+### **关键代码片段（直接可用）**
+
+#### **1. 预测算法（纯函数）**
+
+```typescript
+// lib/algorithm.ts
+export function predict(match: Match, weights: Weights): Prediction {
+  const scoreA = 
+    match.teamA.fifaRank * weights.fifaRank +
+    match.teamA.recentForm * weights.recentForm +
+    (match.teamA.isHome ? 1 : 0) * weights.homeAdvantage +
+    match.teamA.headToHead * weights.headToHead;
+  const scoreB = /* 同理 */;
+  const total = scoreA + scoreB;
+  return {
+    teamA: Math.round((scoreA / total) * 100),
+    teamB: Math.round((scoreB / total) * 100),
+    winner: scoreA > scoreB ? 'A' : scoreA < scoreB ? 'B' : 'draw'
+  };
+}
+```
+
+#### **2. 海报生成（html2canvas）**
+
+```typescript
+// components/PosterGenerator.tsx
+'use client';
+import html2canvas from 'html2canvas';
+
+export async function generatePoster(ref: HTMLElement) {
+  const canvas = await html2canvas(ref, {
+    scale: 2,          // 高清输出
+    backgroundColor: null,
+    useCORS: true       // 允许跨域图片
+  });
+  const link = document.createElement('a');
+  link.download = 'my-worldcup-prediction.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+```
+
+#### **3. 权重滑块（Framer Motion）**
+
+```typescript
+// components/WeightSlider.tsx
+'use client';
+import { motion } from 'framer-motion';
+
+export function WeightSlider({ value, onChange, label }: Props) {
+  return (
+    <div className="space-y-2">
+      <div className="flex justify-between text-sm">
+        <span>{label}</span>
+        <span className="font-bold">{value}%</span>
+      </div>
+      <input
+        type="range"
+        min="0" max="100" value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="w-full accent-green-500"
+      />
+    </div>
+  );
+}
+```
+
+---
+
+### **部署步骤（5 分钟完成）**
+
+1. **创建项目**  
+   ```bash
+   npx create-next-app@latest worldcup-predictor --typescript --tailwind --app
+   cd worldcup-predictor
+   npm install html2canvas framer-motion lucide-react date-fns react-slider
+   npx shadcn@latest init
+   npx shadcn@latest add button card slider
+   ```
+
+2. **本地开发**  
+   ```bash
+   npm run dev
+   # 访问 http://localhost:3000
+   ```
+
+3. **上线**  
+   - 在 GitHub 创建私有仓库，推送代码  
+   - 在 [Vercel](https://vercel.com) 导入该项目  
+   - 绑定你的 `.fun` 域名  
+   - 每次 `git push` 自动部署
+
+---
+
+### **为什么不选其他方案？**
+
+| 方案 | 问题 |
+|------|------|
+| **Vue + Nuxt** | 生态弱于 React，优质组件库（如 shadcn/ui）不兼容 |
+| **SvelteKit** | 太新，第三方库少，遇到问题难解决 |
+| **纯 React（CRA）** | 无 SEO，部署麻烦，开发体验差 |
+| **Python Flask/Django** | 需要服务器，海报生成占服务器资源，成本高 |
+| **Firebase/Supabase** | MVP 阶段完全不需要数据库，增加复杂度 |
+| **WordPress** | 太慢，定制滑块和海报生成开发成本高 |
+
+---
+
+### **最终执行清单**
+
+| 时间 | 行动 |
+|------|------|
+| **现在** | 运行创建项目命令，安装依赖 |
+| **30 分钟后** | 复制上面的代码结构，开始写核心页面 |
+| **1 小时后** | 写完预测页（滑块 + 算法） |
+| **今晚** | 完成海报生成功能，本地测试 |
+| **明天上午** | git push，Vercel 自动部署，绑定域名 |
+
+**记住**：技术栈只是工具，你的核心价值在于产品创意和社交传播。用最简单的技术实现 MVP，上线测试，根据反馈迭代。世界杯 6 月 11 日开幕，你今天还有时间上线第一个版本。

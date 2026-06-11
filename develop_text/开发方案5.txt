@@ -1,0 +1,48 @@
+### **对话总结**
+
+我们从北京时间2026年6月10日（距离世界杯开幕不到24小时）开始，围绕你提出的「用户自定义权重预测世界杯 → 生成海报 → 社交媒体传播」这个创意，逐一讨论了可行性、MVP功能、版权合规和零成本落地。
+
+---
+
+### **第一阶段：方案可行性**
+
+**结论是：这个创意非常可行。** 核心原因有三个：一是「自定义权重」给了用户掌控感和个性化表达，比简单的猜比分更有分享动力；二是48队新赛制带来了更多变数和讨论话题；三是揭幕战临近，全球球迷正处于赛前预测狂热期。关键建议包括：设计有「权重雷达图」的精美海报、文案要针对不同市场本地化（如西班牙语社区）、利用2026届特有的因子（跨城市飞行距离、海拔、球场草皮等）来增加趣味性和专业感。 [FIFA官方赛程](https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/fifa-world-cup-2026-hosts-cities-dates-usa-mexico-canada)
+
+---
+
+### **第二阶段：MVP至少要哪些功能**
+
+从用户视角出发，只做五件事：
+
+1. **清爽的对阵表**：首页直接展示最近3-5场比赛，用户不用翻页搜索。
+2. **可拖动的"玄学滑块"**：3到5个指标（球星光环、主场优势、防守铁桶、运气成分），用户左右一拉，胜率实时跟着变。
+3. **有仪式感的预测结果**：不只是一个数字，而是带幽默点评的结论（"你果然是个主场哨信徒！"）。
+4. **好看的海报**：包含双方国旗、预测比分、权重雷达图、用户昵称和一句吐槽，专门为手机屏幕设计。
+5. **一键复刻入口**：朋友扫海报上的码，直接加载你刚才的滑块配置，可以改几个参数生成新海报"反击"。
+
+特别建议：时间太紧的话，**只做墨西哥对南非这一场揭幕战**，把这一场的体验打磨到极致。
+
+---
+
+### **第三阶段：版权、合规和零成本落地**
+
+**版权/商标（FIFA是商标保护狂魔）：**
+- 绝对不能用："World Cup 2026"、"FIFA"、"WorldCup"（连写的也算）、官方Logo、官方吉祥物、任何官方Hashtag。 [Accelerate IP](https://accelerateip.com/using-others-trademarks-fifa-world-cup) [KERA News](https://www.keranews.org/news/2026-06-05/businesses-face-strict-world-cup-trademark-rules-here-are-the-guidelines)
+- 可以放心用：国旗（公共领域，去 Flagpedia.net 免费下载）、各国家队队服配色。 [Flagpedia.net](https://flagpedia.net/download)
+- 绝不使用：真实球员的照片或名字（形象权）。 [Loeb & Loeb](https://www.loeb.com/en/insights/passle/2026/05/the-sports-law-playbook-2026-fifa-world-cup-and-unauthorized-marketing)
+- 网站取名用通用词，如「2026 Soccer Showdown Predictor」。
+- 网站和海报都要放免责声明：「For entertainment purposes only. Not affiliated with any official organization and not betting advice.」
+
+**合规性：**
+- 不碰任何跟「钱」有关的元素（赔率、下注、积分换钱），定位是「好玩的玄学占卜工具」。
+- 不收集任何用户数据（不注册、不登录、不存邮箱），用户所有操作都在自己浏览器里完成，GDPR管不到你。
+
+**语言：**
+- MVP阶段只做英、西、葡三种语言，覆盖全球、拉美和巴西这三个核心足球市场。
+- 文字量极少（几十句话），手动翻译或用AI翻译即可，不要用自动翻译浮窗插件。
+
+**零成本落地：**
+- 域名花钱买。之外全部免费：
+- 托管用 **Cloudflare Pages**（免费，流量无上限，不怕爆火）。
+- 国旗素材用 Flagpedia（公共领域，商用免费）。
+- 不做后端、不存数据，纯静态网站扔上去就跑。
